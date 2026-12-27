@@ -9040,6 +9040,20 @@ window.addEventListener("load", () => setTimeout(() => {
 /* Kullanıcı arayüzü: sabit ayarlar ve mobilde kompakt ilk kart ızgarası */
 #ayarBtn { position:absolute !important; top:calc(env(safe-area-inset-top, 0px) + 8px) !important; right:8px !important; left:auto !important; bottom:auto !important; z-index:100500 !important; }
 #ayarMenu { position:absolute !important; top:calc(env(safe-area-inset-top, 0px) + 52px) !important; right:8px !important; left:auto !important; z-index:100501 !important; max-height:80vh !important; overflow-y:auto !important; }
+@media (max-width: 600px) {
+  .grid-menu { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:8px !important; }
+  .mod-card { min-width:0 !important; min-height:108px; padding:10px !important; border-radius:11px !important; border-top-width:3px !important; }
+  .mod-num { font-size:9px !important; margin-bottom:3px !important; }
+  .mod-title { font-size:12px !important; line-height:1.25 !important; margin-bottom:4px !important; overflow-wrap:anywhere; }
+  .mod-desc { font-size:10px !important; line-height:1.3 !important; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+}
+@media (max-width: 360px) {
+  .grid-menu { gap:6px !important; }
+  .mod-card { padding:8px !important; min-height:100px; }
+  .mod-title { font-size:11px !important; }
+  .mod-desc { font-size:9px !important; }
+}
+
 </style>
 <script>
 window.addEventListener("load",()=>setTimeout(()=>{
@@ -9114,17 +9128,12 @@ window.addEventListener("load",()=>setTimeout(()=>{
     const p=document.createElement("div"); p.id="renkPanel"; p.innerHTML="<strong>🎨 Modül renkleri</strong>";
     kartlar().forEach(k=>{
       if(!ad(k)) return;
-      const l=document.createElement("div"); l.style.margin="8px 0"; l.textContent=ad(k);
-      const sira=document.createElement("div"); sira.style.cssText="display:flex;gap:6px;margin-top:4px";
-      ["","#172542","#331922","#261B33","#162B2B","#272018"].forEach(renk=>{
-        const c=document.createElement("button"); c.type="button"; c.textContent=renk?"":"↺"; c.setAttribute("aria-label",renk||"Asıl renk");
-        c.style.cssText="width:34px;height:34px;border-radius:8px;border:2px solid #64748B;color:#fff;background:"+(renk||"#1E232F");
-        c.onclick=()=>{const r=oku(); if(renk) r[ad(k)]=renk; else delete r[ad(k)]; localStorage.setItem(ANAHTAR,JSON.stringify(r)); boya();};
-        sira.appendChild(c);
-      });
-      l.appendChild(sira); p.appendChild(l);
+      const l=document.createElement("label"),c=document.createElement("input");
+      c.type="color"; c.value=oku()[ad(k)]||"#1f2657"; c.style.cssText="width:44px;height:28px;padding:0;margin-right:6px";
+      c.oninput=()=>{const r=oku();r[ad(k)]=c.value;localStorage.setItem(ANAHTAR,JSON.stringify(r));boya();};
+      l.append(c,ad(k)); p.appendChild(l);
     });
-    const s=document.createElement("button"); s.className="btn"; s.textContent="Tümünü asıl renklere döndür";
+    const s=document.createElement("button"); s.className="btn"; s.textContent="Renkleri sıfırla";
     s.onclick=()=>{localStorage.removeItem(ANAHTAR);boya();p.remove();panel();};
     p.appendChild(s); menu.appendChild(p);
   };
@@ -9193,10 +9202,16 @@ window.addEventListener("load",()=>setTimeout(()=>{
 #tqDersTag,#tqAltKonuTag{display:none!important}
 #gpStoreHomeBanner{display:none!important}
 #viewHome .grid-menu .mod-card.donate{order:999;grid-column:1/-1}
-body{--bg:#12151C;--card:#1E232F;--card-hover:#262D3D;--border:#2E3648}
-body,#arsiv{background:var(--bg)!important}
-#viewHome .grid-menu{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))!important;gap:13px!important}
-#viewHome .dizi-hud{border-color:var(--accent)!important}
+body{--bg:#14193a;--card:#1f2657;--card-hover:#2a336f}
+body[data-path="kahin"]{--bg:#082f49;--card:#0c4266;--card-hover:#115580}
+body[data-path="seyirci"]{--bg:#2e1352;--card:#431d73;--card-hover:#552891}
+body[data-path="hukum"]{--bg:#3a2506;--card:#53370c;--card-hover:#6b4812}
+body[data-path="bilge"]{--bg:#05372a;--card:#0a4d3b;--card-hover:#10634d}
+body,#arsiv{background:linear-gradient(180deg,var(--card),var(--bg) 420px) var(--bg)!important}
+#viewHome .mod-card{background:var(--card)!important}
+#viewHome .grid-menu .mod-card{min-height:148px!important;padding:14px!important}
+#viewHome .mod-card .mod-title{font-size:15.5px!important}
+#viewHome .mod-card .mod-desc{font-size:12.5px!important}
 #ozetSayacBanner{color:#fbbf24!important;white-space:nowrap;text-align:center;font-weight:800;font-size:clamp(10px,3.4vw,15px)!important;margin:8px 0!important}
 #splashScreen .splash-title{animation:altin 2s forwards}
 @keyframes altin{from{color:#38bdf8}to{color:#fbbf24}}
@@ -9204,15 +9219,12 @@ body,#arsiv{background:var(--bg)!important}
 @keyframes nefes{50%{transform:scale(1.035);box-shadow:0 0 28px #fbbf2488}}
 .kisi-soz{color:#fde68a;font-size:17px;font-weight:700;margin:14px 6px;text-align:center}
 #buyukProfil{position:fixed;inset:0;z-index:100600;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
-.opt-letter{background:#262D3D!important;color:#00A8E8!important;border:0!important;clip-path:none!important;border-radius:6px!important;font-family:inherit!important}
-body[data-path="kahin"]{--accent:#00A8E8}
-body[data-path="kahin"] .opt-letter{color:#00A8E8!important}
-body[data-path="seyirci"]{--accent:#C084FC}
-body[data-path="seyirci"] .opt-letter{color:#C084FC!important}
-body[data-path="hukum"]{--accent:#FBBF24}
-body[data-path="hukum"] .opt-letter{color:#FBBF24!important}
-body[data-path="bilge"]{--accent:#34D399}
-body[data-path="bilge"] .opt-letter{color:#34D399!important}
+#tqSecenekAlani .opt-letter{font-family:Georgia,serif;border-radius:10px!important;border:0!important}
+.opt-letter{color:var(--accent)!important;background:#060a14!important}
+body[data-path="kahin"] #tqSecenekAlani .opt-letter{background:linear-gradient(135deg,#7dd3fc,#2563eb)!important;color:#fff!important;box-shadow:0 0 10px #2563eb99!important}
+body[data-path="seyirci"] #tqSecenekAlani .opt-letter{background:linear-gradient(135deg,#d8b4fe,#7c3aed)!important;color:#fff!important;box-shadow:0 0 10px #7c3aed99!important}
+body[data-path="hukum"] #tqSecenekAlani .opt-letter{background:linear-gradient(135deg,#fde68a,#d97706)!important;color:#1f1300!important;box-shadow:0 0 10px #d9770699!important}
+body[data-path="bilge"] #tqSecenekAlani .opt-letter{background:linear-gradient(135deg,#6ee7b7,#059669)!important;color:#fff!important;box-shadow:0 0 10px #05966999!important}
 </style>
 </body>
 </html>

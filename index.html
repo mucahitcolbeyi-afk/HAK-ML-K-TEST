@@ -8248,7 +8248,6 @@ Mevcut Açıklama: ${soru.aciklama || "-"}`;
   };
 
   setInterval(() => {
-    if (document.hidden) return;
     const bar = document.getElementById("devKaliteBar");
     if (!bar) return;
     const homeEl = document.getElementById("viewHome");
@@ -8959,7 +8958,6 @@ window.addEventListener("load", () => setTimeout(() => {
   const YOL = { KAHIN:["kahin","◈ KADER GÖZLEMCİSİ"], SEYIRCI:["seyirci","◉ ZİHİN SEYİRCİSİ"], HATIP:["hukum","⚖ KANUN MÜHÜRDARI"], SAVASCI:["bilge","❖ RÜN KORUYUCUSU"] };
   const rozet = document.createElement("span"); rozet.id = "yolRozet"; document.getElementById("soruSayac").before(rozet);
   const tema = () => {
-    if (document.hidden) return;
     let st = {}; try { st = JSON.parse(localStorage.getItem("hakimlik_kadim_dizi_v1")) || {}; } catch (e) {}
     const y = YOL[st.yol];
     if (y) document.body.dataset.path = y[0]; else delete document.body.dataset.path;
